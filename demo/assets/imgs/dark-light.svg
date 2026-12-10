@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20.0804" height="20.0804" viewBox="0 0 20.0804 20.0804" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="dark/lingt">
+<circle id="Ellipse 5" cx="10.0402" cy="10.0402" r="10.0402" fill="#D1D1D1"/>
+<g id="Mask group">
+<mask id="mask0_0_4" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="21" height="21">
+<circle id="Ellipse 6" cx="10.0402" cy="10.0402" r="10.0402" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_4)">
+<rect id="Rectangle 8" width="10.0402" height="20.0804" fill="black"/>
+</g>
+</g>
+</g>
+</svg>
