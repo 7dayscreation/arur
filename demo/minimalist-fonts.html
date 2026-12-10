@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARUR Architecture — Minimalist Typography &amp; Font Selection</title>
+  <meta name="description" content="Typography direction and minimalist font showcase curated for the ARUR Architect portfolio website. Design by 7 Days Creation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Actor&amp;family=Agdasima:wght@400;700&amp;family=Antic&amp;family=Basic&amp;family=Cabin:wght@400;600;700&amp;family=Cantarell:wght@400;700&amp;family=Comfortaa:wght@400;600;700&amp;family=Cormorant+Garamond:wght@400;600;700&amp;family=DM+Sans:wght@400;600;700&amp;family=Dongle:wght@400;700&amp;family=Epilogue:wght@400;600;700&amp;family=Geist:wght@400;600;700&amp;family=Gowun+Batang:wght@400;700&amp;family=Hanken+Grotesk:wght@400;600;700&amp;family=Hind:wght@400;600;700&amp;family=Inconsolata:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;family=Jost:wght@400;600;700&amp;family=Karla:wght@400;600;700&amp;family=Krub:wght@400;600;700&amp;family=Lato:wght@400;700&amp;family=Manrope:wght@400;600;700&amp;family=Montserrat:wght@400;600;700&amp;family=Mulish:wght@400;600;700&amp;family=Nunito:wght@400;600;700&amp;family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@400;600;700&amp;family=Questrial&amp;family=Raleway:wght@400;600;700&amp;family=Rethink+Sans:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;family=Scheherazade+New:wght@400;700&amp;family=Sintony:wght@400;700&amp;family=Sofia+Sans:wght@400;600;700&amp;family=Source+Serif+4:wght@400;600;700&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Font: Satoshi (Paid) -->
+  <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
+  <!-- Font: PT Sans Pro & Segoe UI (Paid / Adobe Fonts Reference) -->
+  <link href="https://fonts.cdnfonts.com/css/pt-sans-pro" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/segoe-ui-4" rel="stylesheet">
+
+  <style>
+    @layer base, components, specimens, utilities;
+
+    :root {
+      --bg-page: #f5f4f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eceae4;
+      --bg-toolbar: rgba(245, 244, 240, 0.92);
+      --text-primary: #121211;
+      --text-secondary: #52524e;
+      --text-muted: #767670;
+      --border-hairline: #e2e0d8;
+      --border-strong: #c4c1b7;
+      --accent: #121211;
+      --accent-text: #ffffff;
+      --paid-bg: #1e1c18;
+      --paid-text: #f3e9d2;
+      --ui-font: "Inter", system-ui, -apple-system, sans-serif;
+      --preview-weight: 600;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-pill: 999px;
+      --container-max: 86rem;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0c0c0b;
+      --bg-surface: #151513;
+      --bg-subtle: #21201d;
+      --bg-toolbar: rgba(12, 12, 11, 0.92);
+      --text-primary: #f4f3ef;
+      --text-secondary: #b5b3aa;
+      --text-muted: #8a887f;
+      --border-hairline: #282723;
+      --border-strong: #46443d;
+      --accent: #f4f3ef;
+      --accent-text: #121211;
+      --paid-bg: #ebe2cb;
+      --paid-text: #191713;
+    }
+
+    @layer base {
+      html {
+        box-sizing: border-box;
+        font-size: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--ui-font);
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--text-primary);
+        background-color: var(--bg-page);
+        text-align: start;
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      h1, h2, h3, p {
+        margin: 0;
+      }
+
+      h1, h2, h3 {
+        text-wrap: balance;
+      }
+
+      p {
+        text-wrap: pretty;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button, input {
+        font: inherit;
+        color: inherit;
+      }
+    }
+
+    @layer components {
+      .container {
+        width: min(100% - 2.5rem, var(--container-max));
+        margin-inline: auto;
+      }
+
+      /* Architectural Studio Header */
+      .hero {
+        padding-block: clamp(2.5rem, 2rem + 2vw, 4.5rem) clamp(2rem, 1.5rem + 1vw, 3rem);
+        border-block-end: 1px solid var(--border-hairline);
+      }
+
+      .hero__top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-block-end: 1.75rem;
+      }
+
+      .hero__brand {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .hero__eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .hero__title {
+        font-size: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        max-width: 24ch;
+        margin-block-end: 1rem;
+      }
+
+      .hero__sub {
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+        max-width: 64ch;
+      }
+
+      .hero__stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-block-start: 1.75rem;
+        padding-block-start: 1.25rem;
+        border-block-start: 1px solid var(--border-hairline);
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .stat-item__value {
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .stat-item__label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* Sticky Interactive Controls */
+      .toolbar {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 20;
+        background-color: var(--bg-toolbar);
+        backdrop-filter: blur(10px);
+        border-block-end: 1px solid var(--border-hairline);
+        padding-block: 1rem;
+      }
+
+      .toolbar__grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .toolbar__input-wrap {
+        flex: 1 1 20rem;
+        min-inline-size: 0;
+      }
+
+      .toolbar__input {
+        box-sizing: border-box;
+        width: 100%;
+        min-block-size: 2.75rem;
+        padding-inline: 1rem;
+        padding-block: 0.5rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        font-size: 0.9375rem;
+      }
+
+      .toolbar__input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .toolbar__controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-block-size: 2.3rem;
+        padding-inline: 0.85rem;
+        padding-block: 0.35rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-pill);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .pill-btn:hover:not([aria-pressed="true"]) {
+        border-color: var(--border-strong);
+      }
+
+      .pill-btn[aria-pressed="true"],
+      .pill-btn.is-active {
+        background-color: var(--accent);
+        color: var(--accent-text);
+        border-color: var(--accent);
+      }
+
+      .toolbar__filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-block-start: 0.85rem;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .shortlist-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      /* Cards Grid */
+      .cards-section {
+        padding-block: 2rem 4rem;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+        gap: 1.25rem;
+      }
+
+      .font-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.35rem;
+        padding: 1.5rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .font-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .font-card.is-picked {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .font-card[hidden] {
+        display: none;
+      }
+
+      .font-card__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-end: 0.9rem;
+        border-block-end: 1px solid var(--border-hairline);
+      }
+
+      .font-card__meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .font-card__index {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+      }
+
+      .font-card__title {
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+
+      .font-card__badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.35rem;
+      }
+
+      .font-card__badge {
+        display: inline-flex;
+        align-items: center;
+        padding-inline: 0.6rem;
+        padding-block: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-subtle);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .font-card__badge--paid {
+        background-color: var(--paid-bg);
+        color: var(--paid-text);
+        font-weight: 600;
+      }
+
+      /* Live Specimen Area */
+      .font-card__specimen {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size-adjust: from-font;
+      }
+
+      .font-card__sample-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .font-card__headline {
+        font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.15rem);
+        font-weight: var(--preview-weight);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .font-card__body {
+        font-size: 0.9375rem;
+        font-weight: 400;
+        line-height: 1.55;
+        max-width: 60ch;
+        color: var(--text-secondary);
+      }
+
+      .font-card__glyphs {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        color: var(--text-muted);
+        padding-block-start: 0.25rem;
+      }
+
+      .font-card__kit-note {
+        font-family: var(--ui-font);
+        font-size: 0.75rem;
+        line-height: 1.4;
+        padding-inline: 0.75rem;
+        padding-block: 0.5rem;
+        background-color: var(--bg-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+      }
+
+      .font-card__bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-start: 0.9rem;
+        border-block-start: 1px solid var(--border-hairline);
+      }
+
+      .font-card__note {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: var(--text-muted);
+        flex: 1 1 11rem;
+      }
+
+      .font-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        flex-shrink: 0;
+      }
+
+      /* Fullscreen Specimen Modal */
+      dialog.specimen-dialog {
+        width: min(100% - 2rem, 54rem);
+        padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        margin: auto;
+      }
+
+      dialog.specimen-dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0.58);
+        backdrop-filter: blur(4px);
+      }
+
+      .dialog__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block-end: 1.25rem;
+        border-block-end: 1px solid var(--border-hairline);
+        margin-block-end: 1.75rem;
+      }
+
+      .dialog__body {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        font-size-adjust: from-font;
+      }
+
+      .dialog__display {
+        font-size: clamp(2.15rem, 1.65rem + 2vw, 3.35rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+      }
+
+      .dialog__sub {
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.58;
+        max-width: 60ch;
+        color: var(--text-secondary);
+      }
+
+      .dialog__weights {
+        display: grid;
+        gap: 0.75rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--border-hairline);
+      }
+
+      .dialog__weight-row {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+      }
+
+      .dialog__weight-label {
+        font-family: var(--ui-font);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        min-inline-size: 5.5rem;
+      }
+
+      .weight-400 { font-weight: 400; }
+      .weight-600 { font-weight: 600; }
+      .weight-700 { font-weight: 700; }
+
+      /* Footer */
+      .site-footer {
+        padding-block: 2rem 3rem;
+        border-block-start: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .site-footer__credit {
+        color: var(--text-primary);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    @layer specimens {
+      [data-font="Manrope"] { font-family: "Manrope", system-ui, sans-serif; }
+      [data-font="Poppins"] { font-family: "Poppins", system-ui, sans-serif; }
+      [data-font="Work Sans"] { font-family: "Work Sans", system-ui, sans-serif; }
+      [data-font="Karla"] { font-family: "Karla", system-ui, sans-serif; }
+      [data-font="Dongle"] { font-family: "Dongle", system-ui, sans-serif; }
+      [data-font="Raleway"] { font-family: "Raleway", system-ui, sans-serif; }
+      [data-font="Inconsolata"] { font-family: "Inconsolata", monospace; }
+      [data-font="Comfortaa"] { font-family: "Comfortaa", system-ui, sans-serif; }
+      [data-font="Antic"] { font-family: "Antic", system-ui, sans-serif; }
+      [data-font="Actor"] { font-family: "Actor", system-ui, sans-serif; }
+      [data-font="Agdasima"] { font-family: "Agdasima", system-ui, sans-serif; }
+      [data-font="Hanken Grotesk"] { font-family: "Hanken Grotesk", system-ui, sans-serif; }
+      [data-font="Basic"] { font-family: "Basic", system-ui, sans-serif; }
+      [data-font="Cabin"] { font-family: "Cabin", system-ui, sans-serif; }
+      [data-font="Cantarell"] { font-family: "Cantarell", system-ui, sans-serif; }
+      [data-font="Inter"] { font-family: "Inter", system-ui, sans-serif; }
+      [data-font="Hind"] { font-family: "Hind", system-ui, sans-serif; }
+      [data-font="Gowun Batang"] { font-family: "Gowun Batang", Georgia, serif; }
+      [data-font="Jost"] { font-family: "Jost", system-ui, sans-serif; }
+      [data-font="Krub"] { font-family: "Krub", system-ui, sans-serif; }
+      [data-font="Lato"] { font-family: "Lato", system-ui, sans-serif; }
+      [data-font="Nunito"] { font-family: "Nunito", system-ui, sans-serif; }
+      [data-font="Epilogue"] { font-family: "Epilogue", system-ui, sans-serif; }
+      [data-font="Open Sans"] { font-family: "Open Sans", system-ui, sans-serif; }
+      [data-font="Sintony"] { font-family: "Sintony", system-ui, sans-serif; }
+      [data-font="Montserrat"] { font-family: "Montserrat", system-ui, sans-serif; }
+      [data-font="Rethink Sans"] { font-family: "Rethink Sans", system-ui, sans-serif; }
+      [data-font="Space Grotesk"] { font-family: "Space Grotesk", system-ui, sans-serif; }
+      [data-font="Geist"] { font-family: "Geist", system-ui, sans-serif; }
+      [data-font="Sofia Sans"] { font-family: "Sofia Sans", system-ui, sans-serif; }
+      [data-font="Source Serif 4"] { font-family: "Source Serif 4", Georgia, serif; }
+      [data-font="Scheherazade New"] { font-family: "Scheherazade New", Georgia, serif; }
+      [data-font="DM Sans"] { font-family: "DM Sans", system-ui, sans-serif; }
+      [data-font="Roboto"] { font-family: "Roboto", system-ui, sans-serif; }
+      [data-font="Mulish"] { font-family: "Mulish", system-ui, sans-serif; }
+      [data-font="Cormorant Garamond"] { font-family: "Cormorant Garamond", Georgia, serif; }
+      [data-font="Satoshi"] { font-family: "Satoshi", system-ui, sans-serif; }
+      [data-font="Questrial"] { font-family: "Questrial", system-ui, sans-serif; }
+      [data-font="Utile"] { font-family: "utile", "Hanken Grotesk", "Inter", system-ui, sans-serif; }
+      [data-font="PT Sans Pro"] { font-family: "PT Sans Pro", "PT Sans", system-ui, sans-serif; }
+      [data-font="Segoe UI"] { font-family: "Segoe UI", system-ui, sans-serif; }
+      [data-font="Rig Sans"] { font-family: "rig-sans", "Space Grotesk", "DM Sans", system-ui, sans-serif; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero__top">
+        <span class="hero__brand">ARUR.</span>
+        <span class="hero__eyebrow">ARUR Architect Portfolio • Typography Direction Review</span>
+      </div>
+      <h1 class="hero__title">Minimalist &amp; Commercial Fonts for ARUR Portfolio</h1>
+      <p class="hero__sub">
+        Curated typography options for the ARUR Architect portfolio website — featuring Figma's minimalist font collection alongside selected paid/Adobe Fonts candidates (Satoshi, Questrial, Open Sans, Utile, PT Sans Pro, Segoe UI, and Rig Sans). Test headings, project indices, and dark/light readability before finalizing.
+      </p>
+
+      <div class="hero__stats">
+        <div class="stat-item">
+          <span class="stat-item__value">42 Typefaces</span>
+          <span class="stat-item__label">Curated Portfolio Options</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__value">7 Paid / Adobe</span>
+          <span class="stat-item__label">Satoshi + Adobe List</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__value">35 Free / Google</span>
+          <span class="stat-item__label">Figma Minimalist Set</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Font preview controls">
+    <div class="container">
+      <div class="toolbar__grid">
+        <div class="toolbar__input-wrap">
+          <label for="preview-text" class="hero__eyebrow" hidden>Custom Portfolio Headline</label>
+          <input
+            id="preview-text"
+            class="toolbar__input"
+            type="text"
+            value="Devra Residence — Monolithic Stone &amp; Quiet Daylight."
+            placeholder="Type an ARUR project title or studio headline to preview..."
+            aria-label="Custom architectural headline text">
+        </div>
+
+        <div class="toolbar__controls">
+          <button type="button" class="pill-btn" data-weight="400" aria-pressed="false">Regular 400</button>
+          <button type="button" class="pill-btn is-active" data-weight="600" aria-pressed="true">SemiBold 600</button>
+          <button type="button" class="pill-btn" data-weight="700" aria-pressed="false">Bold 700</button>
+          <button type="button" class="pill-btn" id="theme-toggle" aria-pressed="false">Dark Mode</button>
+        </div>
+      </div>
+
+      <div class="toolbar__filters">
+        <div class="filter-row" role="group" aria-label="Filter fonts by category or tier">
+          <button type="button" class="pill-btn is-active" data-filter="all" aria-pressed="true">All (42)</button>
+          <button type="button" class="pill-btn" data-filter="paid" aria-pressed="false">Paid / Adobe (7)</button>
+          <button type="button" class="pill-btn" data-filter="free" aria-pressed="false">Free (35)</button>
+          <button type="button" class="pill-btn" data-filter="sans" aria-pressed="false">Sans-Serif</button>
+          <button type="button" class="pill-btn" data-filter="grotesk" aria-pressed="false">Grotesk / Display</button>
+          <button type="button" class="pill-btn" data-filter="serif" aria-pressed="false">Serif</button>
+          <button type="button" class="pill-btn" data-filter="mono" aria-pressed="false">Monospace</button>
+        </div>
+
+        <div class="shortlist-bar">
+          <span id="shortlist-count">0 selected</span>
+          <button type="button" class="pill-btn" id="copy-shortlist">Copy Client Shortlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="cards-section">
+    <div class="container">
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="container site-footer">
+    <span>ARUR Architect Portfolio • Typography Direction &amp; Client Review</span>
+    <span class="site-footer__credit">Design by : 7 Days Creation</span>
+  </footer>
+
+  <dialog class="specimen-dialog" id="specimen-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog__head">
+      <div>
+        <p class="font-card__index" id="dialog-meta"></p>
+        <h2 class="font-card__title" id="dialog-title"></h2>
+      </div>
+      <button type="button" class="pill-btn" id="dialog-close" aria-label="Close full preview">Close</button>
+    </div>
+
+    <div class="dialog__body" id="dialog-specimen">
+      <p class="dialog__display" id="dialog-display"></p>
+      <p class="dialog__sub">
+        ARUR is an architectural and spatial design practice shaping serene residences, civic pavilions, and tactile landscapes across India. Every proportion balances structure, climate, and quiet light.
+      </p>
+      <div class="dialog__weights">
+        <div class="dialog__weight-row">
+          <span class="dialog__weight-label">Regular 400</span>
+          <span class="weight-400">01 / AMRAPALI • Architectural-Residential — 2026</span>
+        </div>
+        <div class="dialog__weight-row">
+          <span class="dialog__weight-label">SemiBold 600</span>
+          <span class="weight-600">02 / DEVRA RESIDENCE • Rajasthan — 2025</span>
+        </div>
+        <div class="dialog__weight-row">
+          <span class="dialog__weight-label">Bold 700</span>
+          <span class="weight-700">03 / BANDODKAR SPORTS COMPLEX • Urban-Commercial</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const FONTS = [
+      // Paid & Adobe Fonts List
+      { id: "01", name: "Satoshi", cat: "grotesk paid", label: "Modern Grotesk", paid: true, paidTag: "Paid Font", note: "Crisp geometric grotesk ideal for ARUR headings & navigation" },
+      { id: "02", name: "Questrial", cat: "sans paid", label: "Geometric Sans", paid: true, paidTag: "Adobe / Paid", adobeUrl: "https://fonts.adobe.com/fonts/questrial", note: "Modern circular sans-serif for architectural titles & clean UI" },
+      { id: "03", name: "Open Sans", cat: "sans paid", label: "Humanist Sans", paid: true, paidTag: "Adobe / Paid", adobeUrl: "https://fonts.adobe.com/fonts/open-sans", note: "Clear project briefs, architectural specs & legible body text" },
+      { id: "04", name: "Utile", cat: "sans paid", label: "Neo-Grotesk", paid: true, paidTag: "Adobe Fonts", adobeUrl: "https://fonts.adobe.com/fonts/utile", kitNote: "Adobe Fonts exclusive — requires Typekit kit for live web render (open Adobe Fonts link to inspect exact glyph forms).", note: "Refined Swiss proportions by Sibylle Hagmann for studio monographs" },
+      { id: "05", name: "PT Sans Pro", cat: "sans paid", label: "Extended Sans", paid: true, paidTag: "Adobe / Paid", adobeUrl: "https://fonts.adobe.com/fonts/pt-sans-pro", note: "Versatile pro family for architectural specs, indices & captions" },
+      { id: "06", name: "Segoe UI", cat: "sans paid", label: "System Humanist", paid: true, paidTag: "Adobe / Paid", adobeUrl: "https://fonts.adobe.com/fonts/segoe-ui", note: "Clean interface typography for menus, forms & specifications" },
+      { id: "07", name: "Rig Sans", cat: "grotesk paid", label: "Contemporary Sans", paid: true, paidTag: "Adobe Fonts", adobeUrl: "https://fonts.adobe.com/fonts/rig-sans", kitNote: "Adobe Fonts exclusive — requires Typekit kit for live web render (open Adobe Fonts link to inspect exact glyph forms).", note: "Bold architectural presence by Jamie Clarke for portfolio titles" },
+
+      // Figma Minimalist Fonts (Free / Google Fonts)
+      { id: "08", name: "Manrope", cat: "sans free", label: "Sans-Serif", note: "Architectural wordmarks, portfolio headlines & body copy" },
+      { id: "09", name: "Poppins", cat: "sans free", label: "Geometric Sans", note: "Clean section headings & modern project cards" },
+      { id: "10", name: "Work Sans", cat: "sans free", label: "Sans-Serif", note: "Minimalist editorial titles & structured web UI" },
+      { id: "11", name: "Karla", cat: "grotesk free", label: "Grotesk Sans", note: "Architectural captions, category filters & labels" },
+      { id: "12", name: "Dongle", cat: "sans free", label: "Rounded Display", note: "Airy large display titles & relaxed headings" },
+      { id: "13", name: "Raleway", cat: "sans free", label: "Elegant Sans", note: "Refined architectural headings & luxury showcases" },
+      { id: "14", name: "Inconsolata", cat: "mono free", label: "Monospace", note: "Project numbers (01/17), area specs & coordinates" },
+      { id: "15", name: "Comfortaa", cat: "sans free", label: "Geometric Rounded", note: "Minimal headers & soft studio highlights" },
+      { id: "16", name: "Antic", cat: "sans free", label: "Editorial Sans", note: "Readable architectural essays & studio stories" },
+      { id: "17", name: "Actor", cat: "sans free", label: "Humanist Sans", note: "Neutral interface copy & navigation links" },
+      { id: "18", name: "Agdasima", cat: "grotesk free", label: "Condensed Display", note: "Tall architectural posters & vertical index titles" },
+      { id: "19", name: "Hanken Grotesk", cat: "grotesk free", label: "Grotesk", note: "Contemporary architecture studio sites & navigation" },
+      { id: "20", name: "Basic", cat: "sans free", label: "Clean Sans", note: "Straightforward inquiry forms & contact details" },
+      { id: "21", name: "Cabin", cat: "sans free", label: "Humanist Sans", note: "Warm readability for long project descriptions" },
+      { id: "22", name: "Cantarell", cat: "sans free", label: "UI Sans", note: "Structured specifications & clean UI metadata" },
+      { id: "23", name: "Inter", cat: "sans free", label: "UI Benchmark", note: "Ultra-legible UI navigation, tables & Quick View" },
+      { id: "24", name: "Hind", cat: "sans free", label: "Humanist Sans", note: "Balanced architectural copy & bilingual support" },
+      { id: "25", name: "Gowun Batang", cat: "serif free", label: "Minimal Serif", note: "Editorial quotes & quiet cultural essays" },
+      { id: "26", name: "Jost", cat: "sans free", label: "Futura-Inspired", note: "Classic modernist architectural geometry" },
+      { id: "27", name: "Krub", cat: "sans free", label: "Contemporary Sans", note: "Clean headlines & lightweight UI text" },
+      { id: "28", name: "Lato", cat: "sans free", label: "Corporate Sans", note: "Versatile body copy & client presentations" },
+      { id: "29", name: "Nunito", cat: "sans free", label: "Balanced Sans", note: "Smooth interfaces & digital navigation" },
+      { id: "30", name: "Epilogue", cat: "sans free", label: "Variable Sans", note: "Modern creative portfolios & architectural grids" },
+      { id: "31", name: "Sintony", cat: "sans free", label: "Square Sans", note: "Technical building specs & crisp labels" },
+      { id: "32", name: "Montserrat", cat: "sans free", label: "Geometric Urban", note: "Uppercase banners & ARUR studio wordmarks" },
+      { id: "33", name: "Rethink Sans", cat: "grotesk free", label: "Modern Grotesk", note: "Fresh studio portfolio & design system UI" },
+      { id: "34", name: "Space Grotesk", cat: "grotesk free", label: "Tech Grotesk", note: "Architectural studios, grids & index counters" },
+      { id: "35", name: "Geist", cat: "grotesk free", label: "Precision Grotesk", note: "Ultra-clean Swiss UI & portfolio typography" },
+      { id: "36", name: "Sofia Sans", cat: "sans free", label: "Geometric Sans", note: "Compact navigation & structured headings" },
+      { id: "37", name: "Source Serif 4", cat: "serif free", label: "Editorial Serif", note: "Architectural monographs & long narratives" },
+      { id: "38", name: "Scheherazade New", cat: "serif free", label: "Classic Serif", note: "Heritage conservation & cultural project pages" },
+      { id: "39", name: "DM Sans", cat: "sans free", label: "Low-Contrast Sans", note: "Crisp interfaces, buttons & specification cards" },
+      { id: "40", name: "Roboto", cat: "sans free", label: "System Sans", note: "Structured UI systems & data specifications" },
+      { id: "41", name: "Mulish", cat: "sans free", label: "Minimalist Sans", note: "Clean display headlines & airy body copy" },
+      { id: "42", name: "Cormorant Garamond", cat: "serif free", label: "Luxury Display Serif", note: "High-craft bespoke residential titles" }
+    ];
+
+    const grid = document.getElementById("cards-grid");
+    const previewInput = document.getElementById("preview-text");
+    const shortlistCountEl = document.getElementById("shortlist-count");
+    const copyBtn = document.getElementById("copy-shortlist");
+    const themeBtn = document.getElementById("theme-toggle");
+    const dialog = document.getElementById("specimen-dialog");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogMeta = document.getElementById("dialog-meta");
+    const dialogSpecimen = document.getElementById("dialog-specimen");
+    const dialogDisplay = document.getElementById("dialog-display");
+    const dialogClose = document.getElementById("dialog-close");
+
+    const picked = new Set();
+
+    function renderCards() {
+      const frag = document.createDocumentFragment();
+      FONTS.forEach((f, idx) => {
+        const displayNum = String(idx + 1).padStart(2, "0");
+        const card = document.createElement("article");
+        card.className = "font-card";
+        card.dataset.category = f.cat;
+        card.dataset.fontName = f.name;
+
+        card.innerHTML = `
+          <div class="font-card__top">
+            <div class="font-card__meta">
+              <span class="font-card__index">FONT ${displayNum}${f.paid ? " • PAID SELECTION" : " • FREE"}</span>
+              <h2 class="font-card__title">${f.name}</h2>
+            </div>
+            <div class="font-card__badges">
+              ${f.paid ? `<span class="font-card__badge font-card__badge--paid">${f.paidTag || "Paid"}</span>` : ""}
+              <span class="font-card__badge">${f.label}</span>
+            </div>
+          </div>
+
+          <div class="font-card__specimen" data-font="${f.name}">
+            <div class="font-card__sample-meta">
+              <span>ARUR • Architectural-Residential</span>
+              <span>01 / 17</span>
+            </div>
+            <p class="font-card__headline">${previewInput.value}</p>
+            <p class="font-card__body">
+              Thoughtful architectural proportions balance natural daylight, raw concrete, and serene circulation across residential and urban realms.
+            </p>
+            <p class="font-card__glyphs">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz • 0123456789</p>
+            ${f.kitNote ? `<p class="font-card__kit-note">${f.kitNote}</p>` : ""}
+          </div>
+
+          <div class="font-card__bottom">
+            <span class="font-card__note">${f.note}</span>
+            <div class="font-card__actions">
+              ${f.adobeUrl ? `<a class="pill-btn" href="${f.adobeUrl}" target="_blank" rel="noopener noreferrer">Adobe ↗</a>` : ""}
+              <button type="button" class="pill-btn js-expand" data-font="${f.name}" data-label="${f.label}" data-id="${displayNum}">Preview</button>
+              <button type="button" class="pill-btn js-pick" data-font="${f.name}" aria-pressed="false">Select</button>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    renderCards();
+
+    // Live headline sync
+    previewInput.addEventListener("input", () => {
+      const text = previewInput.value.trim() || "Devra Residence — Monolithic Stone & Quiet Daylight.";
+      document.querySelectorAll(".font-card__headline").forEach((el) => {
+        el.textContent = text;
+      });
+    });
+
+    // Weight toggle
+    document.querySelectorAll("[data-weight]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.documentElement.style.setProperty("--preview-weight", btn.dataset.weight);
+        document.querySelectorAll("[data-weight]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+
+    // Category filter
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        document.querySelectorAll(".font-card").forEach((card) => {
+          const cats = card.dataset.category.split(" ");
+          card.hidden = filter !== "all" && !cats.includes(filter);
+        });
+      });
+    });
+
+    // Dark / Light mode toggle
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.setAttribute("aria-pressed", String(!isDark));
+      themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    // Card pick + modal preview delegation
+    grid.addEventListener("click", (e) => {
+      const pickBtn = e.target.closest(".js-pick");
+      if (pickBtn) {
+        const name = pickBtn.dataset.font;
+        const card = pickBtn.closest(".font-card");
+        if (picked.has(name)) {
+          picked.delete(name);
+          pickBtn.setAttribute("aria-pressed", "false");
+          pickBtn.textContent = "Select";
+          card.classList.remove("is-picked");
+        } else {
+          picked.add(name);
+          pickBtn.setAttribute("aria-pressed", "true");
+          pickBtn.textContent = "Selected";
+          card.classList.add("is-picked");
+        }
+        shortlistCountEl.textContent = `${picked.size} selected`;
+        return;
+      }
+
+      const expandBtn = e.target.closest(".js-expand");
+      if (expandBtn) {
+        const name = expandBtn.dataset.font;
+        dialogMeta.textContent = `ARUR PORTFOLIO • FONT ${expandBtn.dataset.id} • ${expandBtn.dataset.label.toUpperCase()}`;
+        dialogTitle.textContent = name;
+        dialogSpecimen.setAttribute("data-font", name);
+        dialogDisplay.textContent = previewInput.value.trim() || "Devra Residence — Monolithic Stone & Quiet Daylight.";
+        dialog.showModal();
+      }
+    });
+
+    // Light dismiss fallback for browsers without closedby="any"
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialogClose.addEventListener("click", () => dialog.close());
+
+    // Copy client shortlist
+    copyBtn.addEventListener("click", async () => {
+      const list = picked.size ? [...picked].join(", ") : "No fonts selected yet";
+      try {
+        await navigator.clipboard.writeText(`ARUR Portfolio Selected Fonts: ${list}`);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = picked.size ? "Copied!" : "Select fonts first";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      } catch {
+        alert(`ARUR Portfolio Selected Fonts: ${list}`);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1470 918" width="1470" height="918">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0e4e6"/>
+      <stop offset="100%" stop-color="#bac2c7"/>
+    </linearGradient>
+    <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse">
+      <path d="M 70 0 L 0 0 0 70" fill="none" stroke="#293238" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1470" height="918" fill="url(#bg)"/>
+  <rect width="1470" height="918" fill="url(#grid)"/>
+  <g stroke="#293238" stroke-opacity="0.16" fill="none" stroke-width="1.5">
+    <rect x="180" y="140" width="1110" height="638"/>
+    <line x1="180" y1="350" x2="1290" y2="350"/>
+    <line x1="560" y1="140" x2="560" y2="778"/>
+    <line x1="940" y1="140" x2="940" y2="778"/>
+    <circle cx="940" cy="350" r="140" stroke-opacity="0.12"/>
+  </g>
+  <text x="735" y="438" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="4" fill="#293238" fill-opacity="0.55">PROJECT 17</text>
+  <text x="735" y="492" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="2" fill="#293238" fill-opacity="0.88">BANDODKAR SPORTS COMPLEX</text>
+  <text x="735" y="534" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="2" fill="#293238" fill-opacity="0.6">URBAN-COMMERCIAL</text>
+</svg>

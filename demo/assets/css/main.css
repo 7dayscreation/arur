@@ -135,7 +135,7 @@
   --font-leading-3xl: 1;
   --font-size-4xl: clamp(48px, 33.714px + 3.81vw, 84px);
   --font-leading-4xl: 1;
-  --font-family-sans: Inter, "Inter Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-sans: "Segoe UI", Inter, "Inter Display", system-ui, -apple-system, sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-weight-light: 300;
   --font-weight-regular: 400;
@@ -11326,37 +11326,44 @@ body.is-preloading > :not(#pre-loader-1) {
   translate: -50% 0;
 }
 .project-3__image-photo {
-  position: relative;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 431/258;
-  background-color: var(--color-neutral-0);
+  height: 100%;
+  background-color: var(--color-placeholder-base);
 }
 .project-3__image-photo img {
   display: block;
-  width: calc(100% + var(--layout-project-card1-frame-pad) * 2);
-  height: calc(100% + var(--space-5));
+  width: 100%;
+  height: 124%;
   max-width: none;
-  margin-left: calc(var(--layout-project-card1-frame-pad) * -1);
-  margin-top: calc(var(--space-5) / -2);
+  margin-top: -12%;
   object-fit: cover;
   will-change: transform;
   transform-origin: center center;
 }
 .project-3__image-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--layout-project-card1-frame-pad-hover);
-  padding-inline: var(--layout-project-card1-frame-pad);
-  margin-inline: calc(var(--layout-project-card1-frame-pad) * -1);
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
 }
 .project-3__image-meta-item {
   font-size: var(--font-size-xs);
   line-height: var(--font-leading-xs);
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
   white-space: nowrap;
 }
 .project-3__names {

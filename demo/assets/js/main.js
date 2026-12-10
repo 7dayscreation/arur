@@ -8690,6 +8690,7 @@ void main() {
       index: 0,
       images: 0,
       mid: window.innerHeight / 2,
+      namesOverflow: 0,
       /** @type {number[]} Peel distance per entry: rest → stacked park at stage top. */
       peel: []
     };
@@ -8703,6 +8704,14 @@ void main() {
       metrics.index = Math.max(0, host.bottom - pad - (indexRect.bottom - indexY));
       metrics.images = window.innerHeight - images.offsetHeight;
       metrics.mid = window.innerHeight / 2;
+      const imagesY = Number.parseFloat(gsap.getProperty(images, "y")) || 0;
+      const firstImgTop = imageItems.length
+        ? images.getBoundingClientRect().top - imagesY + imageItems[0].offsetTop
+        : stageRect.top;
+      const targetStartTop = Math.max(stageRect.top, firstImgTop);
+      const namesY = Number.parseFloat(gsap.getProperty(namesBox, "y")) || 0;
+      const namesRestTop = namesBox.getBoundingClientRect().top - namesY;
+      metrics.namesOverflow = Math.max(0, targetStartTop - namesRestTop);
       const parkStart = stageRect.top;
       metrics.peel = names.map((name, index) => {
         const y = Number.parseFloat(gsap.getProperty(name, "y")) || 0;
@@ -8780,19 +8789,30 @@ void main() {
       imageItems.forEach((item, index) => {
         item.classList.toggle("is-active", index === activeIndex);
       });
-      names.forEach((name, index) => {
-        const start = index / total;
-        const end = (index + 1) / total;
-        const local = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-        const travel = metrics.peel[index] || 0;
-        gsap.set(name, { y: -local * travel, force3D: true });
-        name.classList.toggle("is-active", current === index + 1);
-      });
+      if (metrics.namesOverflow > 0) {
+        gsap.set(namesBox, { y: (1 - progress) * metrics.namesOverflow, force3D: true });
+        names.forEach((name, index) => {
+          gsap.set(name, { y: 0, force3D: true });
+          name.classList.toggle("is-active", current === index + 1);
+        });
+      } else {
+        gsap.set(namesBox, { y: 0, force3D: true });
+        names.forEach((name, index) => {
+          const start = index / total;
+          const end = (index + 1) / total;
+          const local = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+          const travel = metrics.peel[index] || 0;
+          gsap.set(name, { y: -local * travel, force3D: true });
+          name.classList.toggle("is-active", current === index + 1);
+        });
+      }
     };
+    const baseScreens = tokenNumber$6("--layout-project3-scroll-screens", 5);
+    const scrollScreens = total > 6 ? baseScreens * (total / 6) : baseScreens;
     ScrollTrigger.create({
       trigger: pinRoot,
       start: "top top",
-      end: () => `+=${window.innerHeight * tokenNumber$6("--layout-project3-scroll-screens", 5)}`,
+      end: () => `+=${window.innerHeight * scrollScreens}`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
